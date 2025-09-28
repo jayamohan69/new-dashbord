@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign in & Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="auth-interface">
+    <div class="container" id="container">
+      <!-- Sign in Form -->
+      <form id="signin-form" class="form active">
+        <h1>Sign in</h1>
+        <label>Email</label>
+        <input type="email" placeholder="example.email@gmail.com" required />
+        <label>Password</label>
+        <div class="password-field">
+          <input type="password" placeholder="Enter at least 8+ characters" required id="signin-password" />
+          <span class="toggle" onclick="togglePassword('signin-password', this)">👁️</span>
+        </div>
+        <div class="options">
+          <label><input type="checkbox" checked /> Remember me</label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+        <button type="submit" class="main-btn">Sign in</button>
+        <button type="button" class="secondary-btn" onclick="showOtpMobile()">Sign in with OTP</button>
+      </form>
+
+      <!-- OTP: Enter Mobile Number -->
+      <form id="otp-mobile-form" class="form">
+        <h1>Enter mobile number</h1>
+        <label>Mobile Number</label>
+        <input type="tel" placeholder="Enter your mobile number" required />
+        <button type="button" class="main-btn" onclick="showOtpCode()">Next</button>
+        <button type="button" class="back-btn" onclick="showSignIn()">Back</button>
+      </form>
+
+      <!-- OTP: Enter Code -->
+      <form id="otp-code-form" class="form">
+        <h1>Enter code</h1>
+        <label>OTP</label>
+        <div class="password-field">
+          <input type="text" placeholder="Enter code" required id="otp-code" />
+          <span class="toggle" onclick="togglePassword('otp-code', this)">👁️</span>
+        </div>
+        <a href="#" class="resend">Resend code</a>
+        <button type="submit" class="main-btn">Sign in</button>
+        <button type="button" class="back-btn" onclick="showOtpMobile()">Back</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo.png" alt="Logo" class="logo" />
+        <span>Shree South India</span>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="active">
+          <img src="overview.jpg" alt="Dashboard" />
+          Dashboard
+        </li>
+        <li>
+          <img src="orders.png" alt="Orders" />
+          Orders <span class="badge">9</span>
+        </li>
+        <li>
+          <img src="reports.png" alt="Reports" />
+          Reports
+        </li>
+        <li>
+          <img src="products.png" alt="Products" />
+          Products <span class="badge">9</span>
+        </li>
+        <li>
+          <img src="users.png" alt="Users" />
+          Users
+        </li>
+        <li>
+          <img src="catogiries.png" alt="Categories" />
+          Categories
+        </li>
+        <li>
+          <img src="notifications.png" alt="Notifications" />
+          Notifications <span class="badge">99+</span>
+        </li>
+        <li>
+          <img src="settings.png" alt="Settings" />
+          Settings
+        </li>
+      </ul>
+      <div class="sidebar-footer"></div>
+    </aside>
+    <main class="main-content">
+      <header class="dashboard-header">
+        <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+        <span class="dashboard-title">Dashboard</span>
+        <div class="search-container">
+          <input type="search" placeholder="Search…" class="search-bar" />
+          <span class="search-icon">
+            <!-- Insert SVG or icon here if needed -->
+          </span>
+        </div>
+        <div class="dashboard-profile">
+          <div class="notif">
+            <img src="bell.jpg" alt="Notification" />
+            <img src="qestion.jpg" alt="Help" />
+          </div>
+          <img src="profile.jpg" alt="profile" class="profile-pic"/>
+          <p style="font-family:Lato, Arial, sans-serif;"><strong>Jaya Mohan</strong></p>
+          <img src="down angle.png" alt="down angle" class="downangle"/>
+        </div>
+      </header>
+
+      <div class="overview-header-upside">
+        <img src="overview.jpg" alt="overview-img" class="overview-icon-image" />
+        Overview
+      </div>
+      <section class="dashboard-overview">
+        <div class="card new-orders">
+          <div class="card-title">New orders</div>
+          <div class="card-value-group">
+            <span class="card-value">21</span>
+          </div>
+          <img class="card-cardicon" src="new orders.jpg" alt="New Orders" />
+          <div class="card-subtext green">↑ 5.39% from last month</div>
+        </div>
+        <div class="card open-orders">
+          <div class="card-title">Open orders</div>
+          <div class="card-value-group">
+            <span class="card-value">31</span>
+          </div>
+          <img class="card-cardicon" src="open orders.jpg" alt="Open Orders" />
+          <div class="card-subtext green">↑ 5.39% from last month</div>
+        </div>
+        <div class="card all-orders">
+          <div class="card-title">All orders</div>
+          <div class="card-value-group">
+            <span class="card-value">298</span>
+          </div>
+          <img class="card-cardicon" src="all orders.jpg" alt="All Orders" />
+          <div class="card-subtext green">↑ 6.84% from last month</div>
+        </div>
+      </section>
+      <div class="details-header">
+        <div class="detail-repo">
+          <img src="detail report.jpg" alt="detail report" class="detail-image"/>
+          Detailed report
+        </div>
+        <div>
+          <button class="import-btn">Import</button>
+          <button class="export-btn">Export</button>
+        </div>
+      </div>
+      <section class="dashboard-details">
+        <div class="table-container">
+          <table class="details-table">
+            <thead>
+              <tr class="hedd">
+                <th></th>
+                <th>COMPANY NAME</th>
+                <th>MANAGER</th>
+                <th>ORDER VALUE</th>
+                <th>ORDER DATE</th>
+                <th>STATUS</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td>Mahesh</td>
+                <td>Bhima</td>
+                <td>₹4,66,000</td>
+                <td>10/07/2023</td>
+                <td><span class="status new">New</span></td>
+                <td><span class="edit">&#9998;</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td>Titan Hyd</td>
+                <td>SmoozeShift</td>
+                <td>₹4,66,000</td>
+                <td>24/07/2023</td>
+                <td><span class="status new">New</span></td>
+                <td><span class="edit">&#9998;</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td>Kalyan Nellore</td>
+                <td>Prime Time Telecom</td>
+                <td>₹4,66,000</td>
+                <td>08/08/2023</td>
+                <td><span class="status in-progress">In-progress</span></td>
+                <td><span class="edit">&#9998;</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td>GRT Chennai</td>
+                <td>OmniTech Corporation</td>
+                <td>₹4,66,000</td>
+                <td>31/08/2023</td>
+                <td><span class="status in-progress">In-progress</span></td>
+                <td><span class="edit">&#9998;</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td>Mukesh Jewellers</td>
+                <td>DataStream Inc.</td>
+                <td>₹4,66,000</td>
+                <td>01/05/2023</td>
+                <td><span class="status completed">Completed</span></td>
+                <td><span class="edit">&#9998;</span></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td>StrideFi</td>
+                <td>FlowRush</td>
+                <td>₹4,66,000</td>
+                <td>10/06/2023</td>
+                <td><span class="status completed">Completed</span></td>
+                <td><span class="edit">&#9998;</span></td>
+              </tr>
+            </tbody>
+           </table>
+        </div>
+      </section>
+      <div class="pagination">
+        <div class="results-count">63 results</div>
+        <img class="arrows" src="left.png" alt="Previous"/>
+        <span class="active">1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>…</span>
+        <span>10</span>
+        <span>11</span>
+        <img class="arrows" src="right.png" alt="Next"/>
+      </div>
+    </main>
+  </div>
+  <script src="scripts.js"></script>
+</body>
+</html>
